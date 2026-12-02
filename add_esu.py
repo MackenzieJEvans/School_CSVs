@@ -1,12 +1,3 @@
-"""Add ESU column to Nebraska school datasets.
-
-District names differ between the ESU sheet ("ALLEN 70") and the NDE data files
-("ALLEN CONSOLIDATED SCHOOLS"). The enrollment-option file has an AGENCYID
-(e.g. 26-0070-000) whose first 7 characters equal the ESU sheet's Base_Code,
-so it is used as the bridge: district name -> base code -> ESU.
-
-Usage: python3 add_esu.py <folder with source CSVs> <output folder>
-"""
 import csv
 import sys
 from pathlib import Path
@@ -32,7 +23,6 @@ def norm(s):
     return " ".join(s.strip().upper().split())
 
 
-# --- ESU lookup by base code -------------------------------------------------
 esu_by_code = {r["Base_Code"].strip(): r["ESU"].strip() for r in read("ESUS - Sheet1.csv")}
 
 # Codes in the NDE files that differ from the ESU sheet (unified systems,
